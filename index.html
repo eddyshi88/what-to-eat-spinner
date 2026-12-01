@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="一个适合全家使用的今天吃什么转盘，可以自由添加和删除菜品。"
+    />
+    <meta name="theme-color" content="#f8efe1" />
+    <title>今天吃什么</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow-one" aria-hidden="true"></div>
+    <div class="page-glow page-glow-two" aria-hidden="true"></div>
+
+    <div class="app-shell" id="appShell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true">✦</span> 今晚的答案，交给转盘</p>
+          <h1>今天吃什么<span aria-hidden="true">？</span></h1>
+          <p class="hero-description">少一点纠结，多一点好好吃饭。</p>
+        </div>
+        <div class="device-note" aria-label="数据保存方式">
+          <span class="device-note-icon" aria-hidden="true">⌂</span>
+          <span>菜单只保存在这台设备</span>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <section class="wheel-card" aria-labelledby="wheelTitle">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">DINNER SPINNER</p>
+              <h2 id="wheelTitle">今天的好胃口</h2>
+            </div>
+            <span class="dish-count" id="wheelDishCount">8 道菜</span>
+          </div>
+
+          <div class="wheel-stage">
+            <div class="pointer" aria-hidden="true">
+              <span class="pointer-cap"></span>
+            </div>
+            <div class="wheel-rotor" id="wheelRotor">
+              <svg
+                id="wheel"
+                viewBox="0 0 600 600"
+                role="img"
+                aria-label="今天晚上吃什么转盘"
+              ></svg>
+            </div>
+            <button
+              class="spin-button"
+              id="spinButton"
+              type="button"
+              aria-label="开始转动转盘"
+            >
+              <strong>转</strong>
+            </button>
+          </div>
+
+          <p class="wheel-hint" id="wheelHint" aria-live="polite">
+            点击中间的「转」，把选择交给好运。
+          </p>
+        </section>
+
+        <aside class="menu-card" aria-labelledby="menuTitle">
+          <div class="section-heading menu-heading">
+            <div>
+              <p class="section-kicker">OUR MENU</p>
+              <h2 id="menuTitle">我家的菜单</h2>
+            </div>
+            <span class="dish-count" id="menuDishCount">8 / 24</span>
+          </div>
+
+          <p class="weekly-note">
+            <span class="weekly-note-icon" aria-hidden="true">✓</span>
+            <span id="weeklyNoteText">转盘会避开本周吃过的菜，周一自动恢复</span>
+          </p>
+
+          <form class="add-dish-form" id="addDishForm" novalidate>
+            <label for="dishInput">再加一道想吃的菜</label>
+            <div class="input-row">
+              <input
+                id="dishInput"
+                name="dish"
+                type="text"
+                maxlength="20"
+                autocomplete="off"
+                enterkeyhint="done"
+                placeholder="比如：糖醋排骨"
+                aria-describedby="formMessage"
+              />
+              <button class="add-button" id="addDishButton" type="submit">
+                <span aria-hidden="true">＋</span>
+                添加
+              </button>
+            </div>
+            <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+          </form>
+
+          <ul class="dish-list" id="dishList" aria-label="菜单列表"></ul>
+
+          <details class="deleted-section" id="deletedSection" hidden>
+            <summary>
+              <span>已删除菜品</span>
+              <span class="deleted-count" id="deletedCount">0</span>
+            </summary>
+            <ul
+              class="deleted-list"
+              id="deletedList"
+              aria-label="已删除菜品列表"
+            ></ul>
+          </details>
+
+          <div class="menu-footer">
+            <span class="storage-dot" aria-hidden="true"></span>
+            <span id="storageNote">修改后会自动保存</span>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="page-footer">
+        <span aria-hidden="true">♡</span>
+        好好吃饭，就是今天的小确幸
+      </footer>
+    </div>
+
+    <div class="result-overlay" id="resultOverlay" hidden>
+      <section
+        class="result-card"
+        id="resultCard"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resultTitle"
+        aria-describedby="resultDish"
+      >
+        <button
+          class="result-close-button"
+          id="closeResultButton"
+          type="button"
+          aria-label="关闭结果"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+        <div class="result-confetti" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p class="result-kicker">好运已经替你选好啦</p>
+        <div class="result-plate" aria-hidden="true">
+          <span>✦</span>
+        </div>
+        <h2 id="resultTitle">今晚就吃</h2>
+        <p class="result-dish" id="resultDish"></p>
+        <p class="result-footnote">确认后，这道菜本周不会再出现在转盘里</p>
+        <div class="result-actions">
+          <button class="primary-action" id="confirmDishButton" type="button">
+            这周就吃它
+          </button>
+          <button class="secondary-action" id="spinAgainButton" type="button">再转一次</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
